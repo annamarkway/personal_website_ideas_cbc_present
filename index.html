@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren Okafor — interfaces &amp; insects</title>
+<meta name="description" content="Demo personal site for a workshop: a grab-bag of ideas for making a personal website feel like a person.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="annotate">
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <a class="logo" href="#top" aria-label="Home">W<span>.</span>O</a>
+  <nav class="nav mono">
+    <a href="#work">Work</a>
+    <a href="#trail">Trail</a>
+    <a href="#reels">Reels</a>
+    <a href="#runs">Demos</a>
+    <a href="#skills">Skills</a>
+    <a href="#pet">Pet</a>
+    <a href="#cabinet">Cabinet</a>
+    <a href="#night">Night</a>
+    <a href="#desk">Desk</a>
+    <a href="#shelf">Shelf</a>
+    <a href="#guestbook">Guestbook</a>
+    <a href="#contact">Contact</a>
+    <a href="ideas.html" class="nav-lib">Idea library →</a>
+  </nav>
+  <div class="topbar-tools mono">
+    <div class="tape">
+      <button class="tape-btn" aria-expanded="false" aria-controls="tape-deck" title="Background music (tape deck)">
+        <span class="mini-cass" aria-hidden="true"><i></i><i></i></span><span class="tape-btn-lbl">tapes</span><span class="sr-only">Background music</span>
+      </button>
+      <div class="tape-deck" id="tape-deck" hidden role="dialog" aria-label="Tape deck: background music">
+        <div class="deck-head"><span>WREN-O-MATIC · STEREO CASSETTE</span><span class="deck-led" aria-hidden="true"></span></div>
+        <div class="cassette" aria-hidden="true">
+          <div class="cass-label"><span class="cass-side js-cass-side">A</span><b class="js-cass-title">Balcony lo-fi</b><small class="js-cass-sub"></small></div>
+          <div class="cass-window"><span class="reel l"><i></i></span><span class="reel r"><i></i></span></div>
+          <div class="cass-foot"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="deck-keys">
+          <button data-k="prev" aria-label="Previous tape">◀◀</button>
+          <button data-k="play" class="js-tape-play" aria-label="Play">▶</button>
+          <button data-k="stop" aria-label="Stop">■</button>
+          <button data-k="next" aria-label="Next tape">▶▶</button>
+        </div>
+        <div class="deck-row"><span class="counter js-tape-counter" title="tape counter">000</span><label>vol <input type="range" class="js-tape-vol" min="0" max="100" value="55" aria-label="Volume"></label></div>
+        <ol class="tape-shelf"></ol>
+        <p class="deck-foot">Every note is generated live by the Web Audio API. There are no music files. Never autoplays.</p>
+      </div>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Theme">
+      <button data-set-theme="paper">Paper</button>
+      <button data-set-theme="night">Night</button>
+      <button data-set-theme="riso">Riso</button>
+    </div>
+    <button class="term-open" title="Open terminal (press ` )">&gt;_</button>
+    <button class="annot-toggle" aria-pressed="true">Workshop notes</button>
+  </div>
+  <div class="caterpillar-track" aria-hidden="true">
+    <div class="caterpillar"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap" data-idea="01" data-note="Variable-font name: each letter's weight reacts to how close your cursor is. The stickers are draggable. Leave them anywhere.">
+  <p class="eyebrow mono">Field notebook · vol. 7 · <span class="js-updated">updated this week</span></p>
+  <h1 class="hero-name" aria-label="Wren Okafor"><span class="word">Wren</span><span class="word">Okafor</span></h1>
+
+  <div class="hero-grid">
+    <p class="hero-lede">
+      designs &amp; builds <em>small, careful software</em> for museums, labs and curious people.
+      On weekends I count beetles in the hills outside Lisbon and write down what they're up to.
+    </p>
+    <aside class="field-log mono" aria-label="Currently">
+      <div class="field-log-head"><span>Field log</span><span class="js-lisbon-time">--:--</span></div>
+      <dl>
+        <dt>Reading</dt><dd><i>The Insect Societies</i>, slowly</dd>
+        <dt>Building</dt><dd>an offline notebook for ecologists</dd>
+        <dt>Listening</dt><dd>rain sounds + Alice Coltrane</dd>
+        <dt>Rearing</dt><dd>4 mealworms → (hopefully) 4 beetles</dd>
+        <dt>Status</dt><dd><span class="pulse"></span> booking projects for Feb '27</dd>
+      </dl>
+    </aside>
+  </div>
+
+  <div class="sticker s1" style="--r:-8deg">available<br><b>feb '27</b></div>
+  <div class="sticker s2" style="--r:6deg">★ bug<br>person ★</div>
+  <div class="sticker s3" style="--r:-3deg">hand-made<br>no template</div>
+  <p class="hint mono">↑ drag the stickers · watch the floor for visitors</p>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" data-idea="22" data-note="A slow marquee of current obsessions. The content is duplicated and the strip slides by -50% on a loop. It pauses on hover and stops for reduced motion." aria-label="Currently obsessed with">
+  <div class="marquee-track mono"></div>
+</div>
+
+<!-- ============ TAGGED PORTFOLIO ============ -->
+<section id="work" class="section wrap" data-idea="03" data-note="Tagged portfolio. Tags stack (AND logic). Cards glide to their new spots with the FLIP technique, no library. Thumbnails are pure CSS patterns, so swap them for images.">
+  <header class="section-head">
+    <span class="num mono">§01</span>
+    <h2>Selected work</h2>
+    <p class="meta mono"><span class="js-work-count">12</span> projects · tap tags to filter</p>
+  </header>
+  <div class="tag-bar mono" role="toolbar" aria-label="Filter projects by tag"></div>
+  <div class="work-grid"></div>
+  <p class="work-empty mono" hidden>Nothing has <i>all</i> of those tags. Yet. <button class="link js-clear-tags">clear filters</button></p>
+</section>
+
+<!-- ============ EXPERIENCE TRAIL ============ -->
+<section id="trail" class="section wrap" data-idea="16" data-note="Experience timeline as a trail that draws itself as you scroll. A beetle walks the tip of the line, and each stop lights up when it's reached. The path is generated from data, so adding a milestone just works.">
+  <header class="section-head">
+    <span class="num mono">§02</span>
+    <h2>The trail so far</h2>
+    <p class="meta mono">scroll to walk it · <span class="js-trail-pct">0</span>% explored</p>
+  </header>
+  <div class="trail">
+    <svg class="trail-svg" aria-hidden="true"><path class="trail-ghost"/><path class="trail-line"/></svg>
+    <div class="trail-walker" aria-hidden="true"></div>
+    <ol class="trail-stops"></ol>
+  </div>
+
+  <div class="weeks" id="weeks" data-idea="20" data-note="Life in weeks: every dot is one week. Highlighted dots are the trail's milestones, and the blinking one is this week. Same data, different zoom level.">
+    <div class="weeks-head">
+      <h3>Same story, zoomed out</h3>
+      <p class="mono small muted">every dot is one week of Wren's life · one row per year · hover the bright ones</p>
+    </div>
+    <div class="weeks-body">
+      <div class="weeks-ages mono"></div>
+      <div class="weeks-grid" role="img" aria-label="A grid of weeks with milestones highlighted"></div>
+    </div>
+    <p class="weeks-tip mono small js-weeks-tip">&nbsp;</p>
+  </div>
+</section>
+
+<!-- ============ THEN / NOW ============ -->
+<section id="thennow" class="section wrap" data-idea="21" data-note="A before/after slider: my first website (2009) vs. today. It's two stacked layers, with the top one clipped by clip-path: inset() and driven by a range input. Works for redesigns, drawings, or 'me at 12 vs. me now'.">
+  <header class="section-head">
+    <span class="num mono">§03</span>
+    <h2>Then <em>/</em> now</h2>
+    <p class="meta mono">drag the handle · my first website vs. this one</p>
+  </header>
+  <div class="ba">
+    <div class="ba-layer ba-then" aria-hidden="true">
+      <div class="gc">
+        <div class="gc-marquee"><span>★ WELCOME 2 WREN'S BUG PAGE!!! ★ SIGN MY GUESTBOOK ★ NO STEALING GIFS ★</span></div>
+        <h4 class="gc-title">~*~ Wren's Insect Zone ~*~</h4>
+        <div class="gc-cols">
+          <table class="gc-nav"><tr><td>&raquo; <u>Home</u></td></tr><tr><td>&raquo; <u>My Bugs</u></td></tr><tr><td>&raquo; <u>Links!!</u></td></tr><tr><td>&raquo; <u>Guestbook</u></td></tr><tr><td>&raquo; <u>Awards</u></td></tr></table>
+          <div class="gc-main">
+            <p><span class="gc-blink">NEW!!</span> I found a STAG BEETLE today!!!! it is the BEST bug. its name is Mr Pinchy.</p>
+            <div class="gc-construction">🚧 UNDER CONSTRUCTION 🚧</div>
+            <p class="gc-small">best viewed in 800x600 · you are visitor #<b>000017</b></p>
+            <div class="gc-rainbow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ba-layer ba-now" aria-hidden="true">
+      <div class="now-mini">
+        <p class="mono small">Field notebook · vol. 7</p>
+        <p class="now-name">Wren <em>Okafor</em></p>
+        <p class="now-lede">designs &amp; builds <em>small, careful software</em> for museums, labs and curious people.</p>
+        <div class="now-chips mono"><span>#design</span><span>#code</span><span>#bugs</span></div>
+      </div>
+    </div>
+    <span class="ba-label then mono">2009</span><span class="ba-label now mono">2026</span>
+    <div class="ba-handle" aria-hidden="true"><span>⟷</span></div>
+    <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Slide to compare my 2009 website with today's">
+  </div>
+</section>
+
+<!-- ============ REELS ============ -->
+<section id="reels" class="section wrap" data-idea="04" data-note="Reel-style portfolio: vertical scroll-snap, auto-advancing progress bars, tap to pause, double-tap to like. Scenes are CSS animations, so drop in real &amp;lt;video&amp;gt; files instead.">
+  <header class="section-head">
+    <span class="num mono">§04</span>
+    <h2>Reels <em>(short, vertical, slightly unhinged)</em></h2>
+    <p class="meta mono">scroll inside the phone</p>
+  </header>
+  <div class="reels-layout">
+    <div class="reels-copy">
+      <p class="big-copy">Process is the best part, and nobody sees it. So here are <em>60-second</em> peeks behind the work.</p>
+      <ol class="reel-index mono"></ol>
+      <p class="mono small muted">tap = pause · double-tap = ♥ · or use ↑ ↓ while hovering</p>
+    </div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="reel-screen" tabindex="0" aria-label="Reels, scroll to browse"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAYWRIGHT RUNS ============ -->
+<section id="runs" class="section wrap" data-idea="05" data-note="Recorded browser demos: show a product working instead of describing it. This one's simulated, but Playwright can record real ones. Set recordVideo in your config and embed the .webm.">
+  <header class="section-head">
+    <span class="num mono">§05</span>
+    <h2>Watch it run</h2>
+    <p class="meta mono">automated demo · bugfinder.spec.ts</p>
+  </header>
+  <div class="runs-layout">
+    <div class="browser">
+      <div class="browser-bar mono">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <div class="url"><span class="lock">⌂</span> <span class="js-url">about:blank</span></div>
+        <span class="rec"><i></i>REC <b class="js-rec">00:00.0</b></span>
+      </div>
+      <div class="viewport">
+        <div class="loadbar"></div>
+        <div class="mini-app" hidden>
+          <header class="ma-head">
+            <span class="ma-logo">bug<b>finder</b></span>
+            <span class="ma-nav">Browse · Map · <span class="ma-coll">Collection (<b data-testid="collection-count">0</b>)</span></span>
+          </header>
+          <div class="ma-body">
+            <h4 class="ma-title">Find a beetle.</h4>
+            <div class="ma-search">
+              <input type="text" placeholder="Search species…" readonly tabindex="-1">
+              <button tabindex="-1">Search</button>
+            </div>
+            <ul class="ma-results"></ul>
+            <div class="ma-detail" hidden></div>
+          </div>
+        </div>
+        <div class="pw-highlight"><span class="mono"></span></div>
+        <div class="pw-cursor"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l15 11-7 1-3 7z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <div class="pw-click"></div>
+      </div>
+      <div class="scrub"><i></i></div>
+    </div>
+
+    <div class="trace mono">
+      <div class="trace-head">
+        <span>search finds stag beetle</span>
+        <span class="trace-status" data-state="idle">idle</span>
+      </div>
+      <ol class="steps"></ol>
+      <div class="trace-foot">
+        <span class="js-summary muted">waiting to scroll into view…</span>
+        <span class="trace-controls">
+          <button class="js-replay">↻ replay</button>
+          <button class="js-speed">1×</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHARACTER SHEET / SKILL TREE ============ -->
+<section id="skills" class="section wrap" data-idea="17" data-note="About me as an RPG character sheet: stats, an XP bar, an inventory and a skill tree. Spend skill points to unlock nodes. Great for gamers, and it's an honest way to show what you're still learning.">
+  <header class="section-head">
+    <span class="num mono">§06</span>
+    <h2>Character sheet</h2>
+    <p class="meta mono">player 1 · press a node</p>
+  </header>
+  <div class="rpg">
+    <div class="char-card">
+      <div class="char-top">
+        <div class="char-portrait js-portrait"></div>
+        <div class="char-id">
+          <p class="mono small muted">PLAYER 1 · SAVE FILE 07</p>
+          <h3>Wren Okafor</h3>
+          <p class="mono small">Class: <b>Designer–Developer</b> · Lv. <b class="js-level">32</b></p>
+          <div class="xp" aria-label="experience"><i class="js-xp"></i></div>
+          <p class="mono small muted"><span class="js-xp-text">XP 7,420 / 8,000</span> · scrolling earns XP</p>
+        </div>
+      </div>
+      <ul class="stats mono"></ul>
+      <p class="mono small muted inv-label">Inventory · hover an item</p>
+      <ul class="inventory"></ul>
+      <p class="inv-desc mono small js-inv-desc">&nbsp;</p>
+    </div>
+    <div class="skill-tree">
+      <div class="tree-head mono"><span>Skill tree</span><span><b class="js-sp">3</b> skill points · <button class="link js-respec">respec</button></span></div>
+      <div class="tree-board">
+        <svg class="tree-lines" aria-hidden="true"></svg>
+        <div class="tree-branches mono"><span>design</span><span>code</span><span>field work</span></div>
+        <div class="tree-nodes"></div>
+      </div>
+      <div class="tree-info"><b class="js-tree-name">Pick a skill</b><span class="js-tree-text mono small">Owned skills glow. Dashed ones can be unlocked if you own the skill before them.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIRTUAL PET ============ -->
+<section id="pet" class="section wrap" data-idea="23" data-note="A virtual pet that lives on your site. The stats drop in real time, even while you're away (it saves a timestamp to localStorage and catches up on the next visit). Feed it, play with it, put it to bed. Visitors come back to check on it, which is sneaky and great.">
+  <header class="section-head">
+    <span class="num mono">§07</span>
+    <h2>Meet Bert <em>(the studio beetle)</em></h2>
+    <p class="meta mono">a virtual pet · he gets hungry while you're away</p>
+  </header>
+  <div class="pet">
+    <div class="pet-tank">
+      <div class="pet-sun" aria-hidden="true"></div>
+      <div class="pet-plants" aria-hidden="true"></div>
+      <div class="pet-ground" aria-hidden="true"></div>
+      <div class="pet-fx" aria-hidden="true"></div>
+      <button class="pet-bert" aria-label="Pet Bert"></button>
+      <p class="pet-say mono" aria-live="polite"></p>
+    </div>
+    <div class="pet-side">
+      <p class="pet-id mono"><b>BERT</b> <span class="muted">· Lucanus cervus · <span class="js-pet-age">day 1</span></span></p>
+      <p class="pet-mood">Bert is <b class="js-pet-mood">thriving</b>.</p>
+      <div class="pet-bars mono">
+        <div class="pbar"><span>🍃 food</span><span class="meter"><i class="js-pb-food"></i></span><b class="js-pn-food">0</b></div>
+        <div class="pbar"><span>🎾 fun</span><span class="meter"><i class="js-pb-fun"></i></span><b class="js-pn-fun">0</b></div>
+        <div class="pbar"><span>🌙 energy</span><span class="meter"><i class="js-pb-energy"></i></span><b class="js-pn-energy">0</b></div>
+      </div>
+      <div class="pet-actions mono">
+        <button data-act="feed">🍃 Feed</button>
+        <button data-act="play">🎾 Play</button>
+        <button data-act="sleep">🌙 Nap</button>
+        <button data-act="pet">🫳 Pet</button>
+      </div>
+      <p class="pet-log mono small muted js-pet-log">tip: click Bert himself for a head scratch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECIMEN CABINET ============ -->
+<section id="cabinet" class="section wrap" data-idea="06" data-note="A personal metaphor as navigation: side projects shown as pinned specimens with made-up Latin names. Pick a metaphor that's actually yours (records, recipes, plants, maps).">
+  <header class="section-head">
+    <span class="num mono">§08</span>
+    <h2>Cabinet of small projects</h2>
+    <p class="meta mono">side projects, pinned &amp; labelled</p>
+  </header>
+  <div class="cabinet">
+    <div class="cabinet-grid"></div>
+    <p class="cabinet-plate mono">Coll. W. Okafor · Lisboa · 2021–2026 · <i>no specimens were harmed; several were shipped</i></p>
+  </div>
+</section>
+
+<!-- ============ NIGHT SURVEY (flashlight) ============ -->
+<section id="night" class="section wrap" data-idea="15" data-note="Flashlight mode as a mini-game: the section is dark and your cursor is a torch. Find the six hidden beetles. A radial-gradient overlay follows the pointer, and a 'lights on' button keeps it accessible.">
+  <header class="section-head">
+    <span class="num mono">§09</span>
+    <h2>Night survey</h2>
+    <p class="meta mono">it's 23:40 in the garden · bring a torch</p>
+  </header>
+  <div class="night" role="group" aria-label="Night survey game: move the torch and click beetles to log them">
+    <div class="night-scene"></div>
+    <div class="night-dark" aria-hidden="true"></div>
+    <div class="night-hud mono">
+      <span>logged <b class="js-found">0</b>/6</span>
+      <span class="night-log js-night-log">move your torch over the leaves…</span>
+      <span><button class="link js-lights">lights on</button> · <button class="link js-night-reset">reset</button></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESKTOP (mini OS) ============ -->
+<section id="desk" class="section wrap" data-idea="24" data-note="Your site as a tiny operating system: draggable windows, a taskbar, a start menu. Each 'app' is just a div with a title bar. Pointer events handle dragging, and z-index goes up on focus. On a phone the windows open full width.">
+  <header class="section-head">
+    <span class="num mono">§10</span>
+    <h2>wren<em>.os</em></h2>
+    <p class="meta mono">open an icon · drag the title bars</p>
+  </header>
+  <div class="os" role="application" aria-label="wren.os desktop">
+    <div class="os-icons"></div>
+    <div class="os-windows"></div>
+    <div class="os-start-menu mono" hidden></div>
+    <div class="os-bar mono">
+      <button class="os-start" aria-expanded="false">✦ start</button>
+      <div class="os-tasks"></div>
+      <span class="os-clock js-os-clock">--:--</span>
+    </div>
+    <div class="os-off mono" hidden><p>It is now safe to turn off<br>your computer.</p><button class="link js-os-boot">(or click to turn it back on)</button></div>
+  </div>
+</section>
+
+<!-- ============ BOOKSHELF ============ -->
+<section id="shelf" class="section wrap" data-idea="07" data-note="A bookshelf, not a list. Click a spine to pull the book out. This works for any collection: albums, tools, games, recipes.">
+  <header class="section-head">
+    <span class="num mono">§11</span>
+    <h2>On the shelf</h2>
+    <p class="meta mono">pull one out</p>
+  </header>
+  <div class="shelf-layout">
+    <div class="shelf">
+      <div class="books"></div>
+      <div class="plank"></div>
+    </div>
+    <article class="book-note">
+      <p class="mono small muted">← choose a book</p>
+      <h3 class="js-book-title">Things I keep re-reading</h3>
+      <p class="js-book-author mono small"></p>
+      <p class="js-book-text">Ten books that changed how I design, build, or look at a log. Mostly the last one.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ WRAPPED ============ -->
+<section id="wrapped" class="section wrap" data-idea="25" data-note="A year-in-review in the style of music-app 'Wrapped' stories: big numbers, loud colours, tap to advance. It's a fun way to show a year of projects, books, bugs or games. Numbers count up with requestAnimationFrame. The slides are just an array of objects.">
+  <header class="section-head">
+    <span class="num mono">§12</span>
+    <h2>2026, <em>wrapped</em></h2>
+    <p class="meta mono">tap right for next, left for back · or use ← →</p>
+  </header>
+  <div class="wrapped">
+    <div class="wr-card" tabindex="0" role="group" aria-roledescription="slideshow" aria-label="Wren's year in review">
+      <div class="wr-bars"></div>
+      <div class="wr-slide" aria-live="polite"></div>
+      <button class="wr-tap wr-prev" aria-label="Previous slide"></button>
+      <button class="wr-tap wr-next" aria-label="Next slide"></button>
+    </div>
+    <div class="wr-side">
+      <p class="mono small muted">How to make yours</p>
+      <ol class="wr-how">
+        <li>Count something you did all year. Books, bugs, commits, games, songs, drawings.</li>
+        <li>Pick one number per slide. Make it <b>huge</b>.</li>
+        <li>One colour per slide. Loud is fine.</li>
+        <li>End on a summary card people could screenshot.</li>
+      </ol>
+      <button class="mono wr-replay js-wr-replay">↺ replay</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUESTBOOK ============ -->
+<section id="guestbook" class="section wrap" data-idea="08" data-note="A doodle guestbook (very 2003, in a good way). It saves to localStorage here. Hook it to a form service or a small database to make it real.">
+  <header class="section-head">
+    <span class="num mono">§13</span>
+    <h2>Guestbook</h2>
+    <p class="meta mono">draw something · pin it to the wall</p>
+  </header>
+  <div class="guest-layout">
+    <form class="doodle-card" autocomplete="off">
+      <canvas class="doodle" width="320" height="220" aria-label="Drawing area"></canvas>
+      <div class="doodle-tools mono">
+        <span class="swatches">
+          <button type="button" class="sw" data-c="ink" aria-label="ink" aria-pressed="true"></button>
+          <button type="button" class="sw" data-c="accent" aria-label="accent"></button>
+          <button type="button" class="sw" data-c="accent2" aria-label="green"></button>
+        </span>
+        <button type="button" class="link js-doodle-clear">clear</button>
+      </div>
+      <input class="mono" name="name" maxlength="24" placeholder="your name" required>
+      <input class="mono" name="msg" maxlength="80" placeholder="say hi (80 chars)">
+      <button class="btn" type="submit">Pin it to the wall →</button>
+    </form>
+    <div class="wall"></div>
+  </div>
+</section>
+
+<!-- ============ POSTCARD CONTACT ============ -->
+<section id="contact" class="section wrap" data-idea="09" data-note="Contact as an object: a postcard that flips over into the form. Same form fields as always, but it's fun to use.">
+  <header class="section-head">
+    <span class="num mono">§14</span>
+    <h2>Send a postcard</h2>
+    <p class="meta mono">replies within ~2 days (or 1 beetle molt)</p>
+  </header>
+  <div class="postcard">
+    <div class="pc-inner">
+      <div class="pc-face pc-front">
+        <div class="pc-art">
+          <span class="pc-greet">Greetings from</span>
+          <span class="pc-big">the&nbsp;Studio</span>
+          <span class="pc-sub mono">Lisboa · est. 2019 · pop. 1 + beetles</span>
+        </div>
+        <div class="pc-side">
+          <div class="stamp js-stamp"></div>
+          <div class="postmark mono">LISBOA<br><b>★</b><br>DEC 26</div>
+          <button class="btn js-flip">Flip &amp; write →</button>
+          <p class="mono small muted">or the boring way: hello@example.com</p>
+        </div>
+      </div>
+      <form class="pc-face pc-back" autocomplete="off">
+        <div class="pc-write">
+          <label class="mono small">Dear Wren,</label>
+          <textarea name="msg" rows="6" placeholder="I have a project about…" required></textarea>
+          <label class="mono small">— from</label>
+          <input name="from" placeholder="your name" required>
+        </div>
+        <div class="pc-address">
+          <div class="stamp js-stamp"></div>
+          <input class="mono" name="email" type="email" placeholder="your email (for replies)" required>
+          <p class="mono small addr">W. Okafor<br>Rua dos Besouros 12<br>1100-000 Lisboa<br>PORTUGAL</p>
+          <div class="pc-actions">
+            <button type="button" class="link js-unflip">← flip back</button>
+            <button class="btn" type="submit">Send ✉</button>
+          </div>
+        </div>
+        <div class="sent-stamp mono">SENT<small>(demo only, nothing was sent)</small></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="colophon" data-idea="10" data-note="A footer with a pulse: live local time with an honest status, a retro hit counter, a webring and a colophon. These tell visitors a real person lives here.">
+  <div class="wrap">
+    <p class="footer-time"><span class="mono small muted">for me it's</span><br><span class="js-foot-time">--:--</span> <span class="js-foot-status">in Lisbon</span></p>
+    <div class="footer-row mono small">
+      <div>
+        <p class="muted">You are visitor no.</p>
+        <p class="counter js-counter"></p>
+      </div>
+      <div>
+        <p class="muted">Bug-lovers webring</p>
+        <p class="webring"><a href="#top">← prev</a> · <a href="#top">random</a> · <a href="#top">next →</a></p>
+      </div>
+      <div>
+        <p class="muted">Colophon</p>
+        <p>Set in Fraunces, Instrument Sans &amp; IBM Plex Mono. Hand-written HTML, CSS &amp; JS. No framework, no tracking. Press <kbd>`</kbd> for a terminal. Old-school codes may also work.</p>
+      </div>
+    </div>
+    <div class="trophy-shelf" data-idea="18" data-note="Achievements across the whole site. Exploring unlocks trophies (saved in localStorage). Rewards curious visitors and quietly points them at things they missed. Idea 26: hit ⏱ to speedrun them, with live splits and a saved personal best.">
+      <p class="mono small muted">Achievements · <b class="js-ach-count">0</b>/<span class="js-ach-total">12</span> · <button class="link js-ach-reset">reset</button> · <button class="link js-speedrun">⏱ start a speedrun</button> <span class="js-pb"></span></p>
+      <ul class="trophies"></ul>
+    </div>
+    <p class="footer-big" aria-hidden="true">Wren Okafor</p>
+  </div>
+</footer>
+
+<!-- ============ GLOBAL LAYERS ============ -->
+<div class="bug-layer"></div>
+
+<div class="terminal" hidden role="dialog" aria-label="Terminal">
+  <div class="term-bar mono"><span>wren@studio: ~</span><button class="js-term-close" aria-label="Close">×</button></div>
+  <div class="term-out mono"></div>
+  <form class="term-line mono"><span class="prompt">❯</span><input autocomplete="off" spellcheck="false" aria-label="command"></form>
+</div>
+
+<button class="ideas-btn mono" aria-expanded="false"><span class="ideas-count">14</span> ideas on this page</button>
+<aside class="ideas-panel" hidden>
+  <div class="ideas-head"><h3>Idea index</h3><p class="mono small muted">Way too much for one real site. Pick 2–3 that feel like <i>you</i>.</p><p class="mono small"><a href="ideas.html">→ 150+ more in the Idea Library</a></p></div>
+  <ol class="ideas-list mono"></ol>
+</aside>
+
+<div class="speedrun mono" hidden role="timer" aria-label="Speedrun timer"><div class="sr-top"><span>SPEEDRUN · any%</span><button class="js-sr-quit" aria-label="Quit speedrun">×</button></div><b class="sr-time">0:00.00</b><ol class="sr-splits"></ol><p class="sr-pb"></p></div>
+
+<div class="toast mono" role="status" aria-live="polite"></div>
+<div class="achv" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

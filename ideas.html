@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Idea Library — personal website workshop</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&family=Caveat:wght@500;700&family=VT323&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="Back to the demo site">W<span>.</span>O</a>
+  <nav class="nav mono">
+    <a href="index.html">← Demo site</a>
+    <a href="#library">Library</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#prompt">Prompt builder</a>
+  </nav>
+  <div class="topbar-tools mono">
+    <div class="theme-switch" role="group" aria-label="Theme">
+      <button data-set-theme="paper">Paper</button>
+      <button data-set-theme="night">Night</button>
+      <button data-set-theme="riso">Riso</button>
+    </div>
+    <button class="kbd-hint js-palette" title="Search ideas">⌘K</button>
+    <button class="shortlist-btn js-open-plan">★ <b class="js-plan-count">0</b> shortlisted</button>
+  </div>
+</header>
+
+<main>
+  <section class="lib-hero wrap">
+    <p class="eyebrow mono">Personal website workshop · the idea library</p>
+    <h1 class="lib-title js-scramble"><span class="js-total">110</span> ways to make a website feel like a <em>person</em></h1>
+    <div class="lib-intro">
+      <p class="lede">Don't use all of these. Please. <em>Star</em> the handful that sound like you, mix in one thing you're
+        obsessed with, and print your shortlist as a plan for your site.</p>
+      <ol class="rules mono">
+        <li><b>1 way</b> to show your work</li>
+        <li><b>1 bit</b> of personality or an easter egg</li>
+        <li><b>1 sign</b> that a human lives here</li>
+        <li><b>0</b> things you added just because they looked cool</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RECIPES -->
+  <section id="recipes" class="wrap recipes-wrap">
+    <header class="section-head">
+      <span class="num mono">§A</span>
+      <h2>Starter recipes</h2>
+      <p class="meta mono">one click shortlists a combo</p>
+    </header>
+    <div class="recipes"></div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library" class="wrap">
+    <header class="section-head">
+      <span class="num mono">§B</span>
+      <h2>The library</h2>
+      <p class="meta mono"><span class="js-shown">110</span> showing</p>
+    </header>
+
+    <div class="controls">
+      <div class="search-row">
+        <label class="search mono">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" class="js-search" placeholder="search: sound, map, cursor, books…" aria-label="Search ideas">
+        </label>
+        <button class="btn js-surprise">⚄ Surprise me</button>
+      </div>
+      <div class="chips mono js-cats" role="toolbar" aria-label="Category"></div>
+      <div class="chips mono filters" role="toolbar" aria-label="Filters">
+        <span class="lbl">effort</span>
+        <button class="chip" data-effort="1" aria-pressed="false">● an afternoon</button>
+        <button class="chip" data-effort="2" aria-pressed="false">●● a weekend</button>
+        <button class="chip" data-effort="3" aria-pressed="false">●●● a project</button>
+        <span class="lbl">show only</span>
+        <button class="chip" data-flag="static" aria-pressed="false">no server needed</button>
+        <button class="chip" data-flag="demo" aria-pressed="false">on the demo site</button>
+        <button class="chip" data-flag="try" aria-pressed="false">try-it-here</button>
+        <button class="chip" data-flag="starred" aria-pressed="false">★ my shortlist</button>
+      </div>
+    </div>
+
+    <div class="idea-grid"></div>
+    <p class="empty mono" hidden>No ideas match that. Which is honestly a great sign you've found a new one. Write it down.</p>
+  </section>
+
+  <!-- PROMPT BUILDER -->
+  <section id="prompt" class="wrap">
+    <header class="section-head">
+      <span class="num mono">§C</span>
+      <h2>Build your Claude prompt</h2>
+      <p class="meta mono">your shortlist + your taste → a prompt for your prototype</p>
+    </header>
+    <div class="pb">
+      <form class="pb-form" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend><b>1</b> About you <small>blank fields become [PLACEHOLDER]s</small></legend>
+          <div class="resume-drop js-drop" tabindex="0" role="button" aria-label="Upload a résumé">
+            <input type="file" class="js-resume-file" accept=".pdf,.docx,.txt,.md,.rtf" hidden>
+            <span class="rd-icon" aria-hidden="true">📄</span>
+            <span class="rd-text">
+              <b>Start from your résumé</b>
+              <span>Drop a PDF, Word (.docx) or text file here, or <u>choose a file</u>.</span>
+              <span class="mono small muted">No résumé? <button type="button" class="link js-resume-sample">Try a sample student résumé</button> · <button type="button" class="link js-resume-paste">paste text instead</button></span>
+            </span>
+          </div>
+          <p class="mono small muted rd-privacy">🔒 Your file is read in your browser and never uploaded. It only leaves your computer when you paste the prompt into Claude.</p>
+          <div class="resume-panel" hidden>
+            <p class="resume-found mono small"></p>
+            <label>Résumé text <small>(this goes into your prompt, so cut anything you don't want to share)</small>
+              <textarea name="resume" rows="7"></textarea></label>
+            <div class="resume-row">
+              <label class="check"><input type="checkbox" class="js-redact" checked> Hide phone numbers &amp; street addresses</label>
+              <button type="button" class="link js-resume-clear">remove résumé</button>
+            </div>
+          </div>
+          <div class="pb-two">
+            <label>Your name <input name="name" placeholder="Wren Okafor"></label>
+            <label>One-liner <input name="oneliner" placeholder="designs small software, counts beetles"></label>
+          </div>
+          <label>The site is about <input name="about" placeholder="beetles, bread & UX research"></label>
+          <label>What's it for?</label>
+          <div class="opts js-goal"></div>
+          <label>Things you're obsessed with <input name="obsessions" placeholder="beetles, risograph printing, night buses"></label>
+          <label>Projects to show <small>(one per line: name — what it is)</small>
+            <textarea name="projects" rows="4" placeholder="Moth Atlas — an interactive map of moth sightings&#10;Quiet Mode — a browser extension that hides like counts"></textarea></label>
+          <label>Skills <input name="skills" placeholder="HTML, drawing, public speaking, Godot"></label>
+          <label>Your story so far <small>(one per line: year — what happened. This becomes your timeline)</small>
+            <textarea name="timeline" rows="4" placeholder="2019 — made my first Scratch game&#10;2023 — joined the robotics team&#10;2025 — first job at the library"></textarea></label>
+          <label>Links <input name="links" placeholder="github.com/you, instagram.com/you, you@email.com"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>2</b> Vibe <small>pick up to 2. This also sets the colours & fonts below</small></legend>
+          <div class="vibes js-vibes"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>3</b> Colours <small>click a swatch to change it</small></legend>
+          <div class="colors js-colors"></div>
+          <p class="contrast mono js-contrast"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>4</b> Type &amp; motion</legend>
+          <label>Fonts <small>(first pick = headings)</small></label>
+          <div class="opts js-fonts"></div>
+          <label>How much motion?</label>
+          <div class="opts js-motion"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>5</b> How to build it</legend>
+          <div class="opts js-tech"></div>
+          <label>Anything else Claude should know? <textarea name="notes" rows="3" placeholder="I'm a beginner and want to understand the code. Please no purple gradients."></textarea></label>
+        </fieldset>
+      </form>
+
+      <aside class="pb-out">
+        <p class="mono small muted pb-label">live preview of your vibe</p>
+        <div class="mood">
+          <div class="mood-bar"><span class="mood-logo js-m-logo">WO</span><span class="mood-nav">work · about · say hi</span></div>
+          <div class="mood-hero">
+            <p class="mood-eyebrow">hello, I'm</p>
+            <h3 class="mood-name js-m-name">Your Name</h3>
+            <p class="mood-line js-m-line">your one-liner goes here</p>
+            <div class="mood-chips js-m-chips"></div>
+            <span class="mood-btn">Say hi →</span>
+          </div>
+          <ol class="mood-tl js-m-tl"></ol>
+          <div class="mood-foot js-m-vibe">field notebook</div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-head mono">
+            <span>your prompt · <b class="js-p-count">0</b> words · <b class="js-p-ideas">0</b> ideas</span>
+          </div>
+          <textarea class="prompt-text mono" readonly aria-label="Generated prompt"></textarea>
+          <div class="prompt-actions">
+            <button class="btn js-p-copy">Copy prompt</button>
+            <a class="btn ghost js-p-open" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude ↗</a>
+            <button class="link js-p-download">download .txt</button>
+          </div>
+          <p class="mono small muted pb-tip">Tip: send the prompt, then keep the conversation going: “make the hero bolder”, “add idea #3 now”, “explain how the filter works”.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap sources">
+    <header class="section-head">
+      <span class="num mono">§D</span>
+      <h2>Go look at real ones</h2>
+      <p class="meta mono">inspiration, not templates</p>
+    </header>
+    <div class="source-grid mono"></div>
+  </section>
+</main>
+
+<footer class="lib-foot wrap mono small muted">
+  <p>Effort guide: ● an afternoon · ●● a weekend · ●●● a real project. “API” means a third-party service. “Server” means somewhere to store data (a serverless function or a hosted database). Press <kbd>⌘K</kbd>/<kbd>Ctrl K</kbd> to search, <kbd>r</kbd> for a random idea.</p>
+</footer>
+
+<!-- shortlist drawer -->
+<aside class="plan" hidden aria-label="Your shortlist">
+  <div class="plan-head">
+    <h3>My site plan</h3>
+    <button class="link js-close-plan">close ×</button>
+  </div>
+  <label class="mono small muted">My site is about… <input class="plan-name js-plan-about" placeholder="beetles, bread & UX research"></label>
+  <ol class="plan-list"></ol>
+  <p class="plan-empty mono small muted">Nothing yet. Star ideas with ☆ and they land here.</p>
+  <button class="btn make-prompt js-to-prompt">✦ Turn this into a Claude prompt</button>
+  <div class="plan-actions">
+    <button class="btn js-print">Print plan</button>
+    <button class="btn ghost js-copy">Copy as text</button>
+    <button class="link js-clear-plan">clear</button>
+  </div>
+</aside>
+
+<!-- command palette -->
+<div class="palette" hidden role="dialog" aria-label="Search ideas">
+  <div class="palette-box">
+    <input class="palette-input mono" placeholder="Jump to an idea…" aria-label="Jump to an idea">
+    <ul class="palette-list mono"></ul>
+    <p class="palette-foot mono small muted">↑↓ to move · enter to jump · esc to close</p>
+  </div>
+</div>
+
+<!-- printable plan (print only) -->
+<section class="print-plan" aria-hidden="true"></section>
+
+<div class="toast mono" role="status" aria-live="polite"></div>
+<script src="ideas.js"></script>
+<script src="prompt.js"></script>
+</body>
+</html>
